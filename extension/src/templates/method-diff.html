@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>方法版本歷程 - {{PROJECT_NAME}}</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f5f5f5;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+      }
+
+      .project-title {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        font-size: 2.5em;
+        font-weight: 700;
+        border-bottom: 3px solid #3498db;
+        padding-bottom: 15px;
+      }
+
+      .project-title small {
+        display: block;
+        font-size: 0.4em;
+        font-weight: 400;
+        color: #7f8c8d;
+        margin-top: 10px;
+      }
+
+      /* 控制按鈕樣式 */
+      .controls {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: #e8f4f8;
+        border-radius: 6px;
+      }
+
+      .btn {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 0 5px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.2s;
+      }
+
+      .btn:hover {
+        background: #2980b9;
+      }
+
+      /* 檔案區塊樣式 */
+      .file-section {
+        margin-bottom: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .file-header {
+        background: #3498db;
+        color: white;
+        padding: 15px 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.2s;
+      }
+
+      .file-header:hover {
+        background: #2980b9;
+      }
+
+      .file-title {
+        font-size: 1.4em;
+        font-weight: 600;
+      }
+
+      .toggle-icon {
+        font-size: 1.2em;
+        transition: transform 0.3s;
+      }
+
+      .file-section.collapsed .toggle-icon {
+        transform: rotate(-90deg);
+      }
+
+      .file-content {
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      .file-section.collapsed .file-content {
+        display: none;
+      }
+
+      .file-path {
+        background: #ecf0f1;
+        padding: 12px 20px;
+        font-family: "Monaco", "Menlo", "Courier New", monospace;
+        font-size: 0.9em;
+        color: #2c3e50;
+        border-bottom: 1px solid #bdc3c7;
+      }
+
+      .methods-container {
+        padding: 20px;
+      }
+
+      /* 方法區塊樣式 */
+      .method-section {
+        margin-bottom: 20px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border-left: 4px solid #27ae60;
+        overflow: hidden;
+      }
+
+      .method-header {
+        padding: 15px 20px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.2s;
+      }
+
+      .method-header:hover {
+        background: rgba(39, 174, 96, 0.1);
+      }
+
+      .method-title {
+        color: #2c3e50;
+        font-size: 1.3em;
+        font-weight: 600;
+      }
+
+      .method-content {
+        padding: 0 20px 20px 20px;
+        transition: all 0.3s ease;
+      }
+
+      .method-section.collapsed .method-content {
+        display: none;
+      }
+
+      .diff-count {
+        color: #27ae60;
+        font-size: 0.9em;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      .diff-card {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        overflow: hidden;
+      }
+
+      .diff-header {
+        padding: 15px 20px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .commit-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 0.9em;
+      }
+
+      .commit-meta span {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.85em;
+      }
+
+      .author {
+        background: #d5f4e6;
+        color: #27ae60;
+        font-weight: 600;
+      }
+
+      .email {
+        background: #e8f4f8;
+        color: #2980b9;
+      }
+
+      .time {
+        background: #fdeaa7;
+        color: #f39c12;
+        font-weight: 500;
+      }
+
+      .commit-hash {
+        background: #fadbd8;
+        color: #e74c3c;
+        font-family: "Monaco", "Courier New", monospace;
+        font-weight: 600;
+      }
+
+      .commit-message {
+        background: #ebf3fd;
+        padding: 12px 15px;
+        border-radius: 4px;
+        color: #2c3e50;
+        font-style: italic;
+        border-left: 3px solid #3498db;
+      }
+
+      .diff-code {
+        margin: 0;
+        padding: 20px;
+        background: #f8f8f8;
+        color: #2c3e50;
+        overflow-x: auto;
+        font-family: "Monaco", "Menlo", "Courier New", monospace;
+        font-size: 0.85em;
+        line-height: 1.5;
+        border: 1px solid #e0e0e0;
+      }
+
+      .diff-code code {
+        background: none;
+        color: inherit;
+        font-family: inherit;
+      }
+
+      .no-files,
+      .no-methods,
+      .no-diff {
+        text-align: center;
+        color: #7f8c8d;
+        padding: 40px 20px;
+        font-style: italic;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border: 2px dashed #bdc3c7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="project-title">
+        方法版本歷程分析
+        <small>{{PROJECT_NAME}}</small>
+      </h1>
+
+      {{CONTENT}}
+    </div>
+
+    <script>
+      // 切換單個檔案的展開/收合
+      function toggleFile(element) {
+        const fileSection = element.closest(".file-section");
+        fileSection.classList.toggle("collapsed");
+      }
+
+      // 切換單個方法的展開/收合
+      function toggleMethod(element) {
+        const methodSection = element.closest(".method-section");
+        methodSection.classList.toggle("collapsed");
+      }
+
+      // 展開所有內容
+      function expandAll() {
+        const allSections = document.querySelectorAll(
+          ".file-section, .method-section"
+        );
+        allSections.forEach((section) => {
+          section.classList.remove("collapsed");
+        });
+        console.log("展開全部");
+      }
+
+      // 收合所有內容
+      function collapseAll() {
+        const allSections = document.querySelectorAll(
+          ".file-section, .method-section"
+        );
+        allSections.forEach((section) => {
+          section.classList.add("collapsed");
+        });
+        console.log("收合全部");
+      }
+
+      // 切換所有檔案
+      function toggleFiles() {
+        const fileSections = document.querySelectorAll(".file-section");
+        fileSections.forEach((section) => {
+          section.classList.toggle("collapsed");
+        });
+        console.log("切換檔案");
+      }
+
+      // 切換所有方法
+      function toggleMethods() {
+        const methodSections = document.querySelectorAll(".method-section");
+        methodSections.forEach((section) => {
+          section.classList.toggle("collapsed");
+        });
+        console.log("切換方法");
+      }
+
+      // 將現有的靜態HTML轉換為可收合的結構
+      function convertExistingContent() {
+        // 處理所有file-section
+        const fileSections = document.querySelectorAll(".file-section");
+
+        fileSections.forEach((fileSection) => {
+          // 如果已經有header就跳過
+          if (fileSection.querySelector(".file-header")) return;
+
+          const fileTitle = fileSection.querySelector(".file-title, h2");
+          if (!fileTitle) return;
+
+          const originalTitle = fileTitle.textContent || fileTitle.innerHTML;
+
+          // 創建新的header結構
+          const newHeader = document.createElement("div");
+          newHeader.className = "file-header";
+          newHeader.onclick = function () {
+            toggleFile(this);
+          };
+          newHeader.innerHTML = `
+            <div class="file-title">${originalTitle}</div>
+            <div class="toggle-icon">▼</div>
+          `;
+
+          // 創建content容器
+          const contentDiv = document.createElement("div");
+          contentDiv.className = "file-content";
+
+          // 移動除了title之外的所有內容到content容器
+          const children = Array.from(fileSection.children);
+          children.forEach((child) => {
+            if (child === fileTitle) return;
+            contentDiv.appendChild(child.cloneNode(true));
+            child.remove();
+          });
+
+          // 清空並重建
+          fileSection.innerHTML = "";
+          fileSection.appendChild(newHeader);
+          fileSection.appendChild(contentDiv);
+        });
+
+        // 處理所有method-section
+        const methodSections = document.querySelectorAll(".method-section");
+
+        methodSections.forEach((methodSection) => {
+          // 如果已經有header就跳過
+          if (methodSection.querySelector(".method-header")) return;
+
+          const methodTitle = methodSection.querySelector(".method-title, h3");
+          if (!methodTitle) return;
+
+          const originalTitle =
+            methodTitle.textContent || methodTitle.innerHTML;
+
+          // 創建新的header結構
+          const newHeader = document.createElement("div");
+          newHeader.className = "method-header";
+          newHeader.onclick = function () {
+            toggleMethod(this);
+          };
+          newHeader.innerHTML = `
+            <div class="method-title">${originalTitle}</div>
+            <div class="toggle-icon">▼</div>
+          `;
+
+          // 創建content容器
+          const contentDiv = document.createElement("div");
+          contentDiv.className = "method-content";
+
+          // 移動除了title之外的所有內容到content容器
+          const children = Array.from(methodSection.children);
+          children.forEach((child) => {
+            if (child === methodTitle) return;
+            contentDiv.appendChild(child.cloneNode(true));
+            child.remove();
+          });
+
+          // 清空並重建
+          methodSection.innerHTML = "";
+          methodSection.appendChild(newHeader);
+          methodSection.appendChild(contentDiv);
+        });
+      }
+
+      // 頁面載入後的初始化
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("頁面已載入，正在初始化下拉功能...");
+
+        // 延遲執行以確保內容完全載入
+        setTimeout(() => {
+          convertExistingContent();
+          console.log("下拉功能已啟用");
+
+          // 預設收合所有內容
+          setTimeout(collapseAll, 200);
+        }, 100);
+      });
+    </script>
+  </body>
+</html>

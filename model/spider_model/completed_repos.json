@@ -1,0 +1,176 @@
+{
+  "Snailclimb/JavaGuide": {
+    "completed_at": "2025-07-04T19:28:35.579841",
+    "total_commits": 5,
+    "stars": 150609,
+    "output_file": "Snailclimb_JavaGuide_20250704_192835.json"
+  },
+  "krahets/hello-algo": {
+    "completed_at": "2025-07-05T10:27:03.888935",
+    "total_commits": 140,
+    "stars": 114046,
+    "output_file": "krahets_hello-algo_20250705_102703.json"
+  },
+  "GrowingGit/GitHub-Chinese-Top-Charts": {
+    "completed_at": "2025-07-05T10:53:18.738061",
+    "total_commits": 1,
+    "stars": 99901,
+    "output_file": "GrowingGit_GitHub-Chinese-Top-Charts_20250705_105318.json"
+  },
+  "iluwatar/java-design-patterns": {
+    "completed_at": "2025-07-10T17:44:02.635089",
+    "total_commits": 949,
+    "stars": 92197,
+    "output_file": "iluwatar_java-design-patterns_20250710_174402.json"
+  },
+  "macrozheng/mall": {
+    "completed_at": "2025-07-11T13:51:00.144278",
+    "total_commits": 232,
+    "stars": 80982,
+    "output_file": "macrozheng_mall_20250711_135100.json"
+  },
+  "doocs/advanced-java": {
+    "completed_at": "2025-07-11T14:08:47.266017",
+    "total_commits": 1,
+    "stars": 77942,
+    "output_file": "doocs_advanced-java_20250711_140847.json"
+  },
+  "spring-projects/spring-boot": {
+    "completed_at": "2025-07-13T23:59:38.230842",
+    "total_commits": 8952,
+    "stars": 77743,
+    "output_file": "spring-projects_spring-boot_20250713_235938.json"
+  },
+  "MisterBooo/LeetCodeAnimation": {
+    "completed_at": "2025-07-15T17:35:32.890212",
+    "total_commits": 8,
+    "stars": 76304,
+    "output_file": "MisterBooo_LeetCodeAnimation_20250715_173532.json"
+  },
+  "elastic/elasticsearch": {
+    "completed_at": "2025-07-17T20:59:43.265676",
+    "total_commits": 13071,
+    "stars": 73245,
+    "output_file": "elastic_elasticsearch_20250717_205943.json"
+  },
+  "kdn251/interviews": {
+    "completed_at": "2025-08-03T10:45:08.683577",
+    "total_commits": 214,
+    "stars": 64321,
+    "output_file": "kdn251_interviews_20250803_104508.json"
+  },
+  "Stirling-Tools/Stirling-PDF": {
+    "completed_at": "2025-08-05T10:29:37.396878",
+    "total_commits": 232,
+    "stars": 64021,
+    "output_file": "Stirling-Tools_Stirling-PDF_20250805_102937.json"
+  },
+  "TheAlgorithms/Java": {
+    "completed_at": "2025-08-05T11:18:51.776469",
+    "total_commits": 1919,
+    "stars": 62598,
+    "output_file": "TheAlgorithms_Java_20250805_111851.json"
+  },
+  "NationalSecurityAgency/ghidra": {
+    "completed_at": "2025-08-05T18:53:08.289396",
+    "total_commits": 6702,
+    "stars": 59200,
+    "output_file": "NationalSecurityAgency_ghidra_20250805_185308.json"
+  },
+  "spring-projects/spring-framework": {
+    "completed_at": "2025-08-07T01:45:38.808564",
+    "total_commits": 14642,
+    "stars": 58594,
+    "output_file": "spring-projects_spring-framework_20250807_014538.json"
+  },
+  "google/guava": {
+    "completed_at": "2025-08-10T17:04:52.090903",
+    "total_commits": 3264,
+    "stars": 50997,
+    "output_file": "google_guava_20250810_170451.json"
+  },
+  "ReactiveX/RxJava": {
+    "completed_at": "2025-08-10T19:05:37.906279",
+    "total_commits": 2122,
+    "stars": 48228,
+    "output_file": "ReactiveX_RxJava_20250810_190537.json"
+  },
+  "skylot/jadx": {
+    "completed_at": "2025-08-10T20:11:24.040268",
+    "total_commits": 1505,
+    "stars": 45053,
+    "output_file": "skylot_jadx_20250810_201124.json"
+  },
+  "dbeaver/dbeaver": {
+    "completed_at": "2025-08-11T14:52:41.905865",
+    "total_commits": 8966,
+    "stars": 44739,
+    "output_file": "dbeaver_dbeaver_20250811_145241.json"
+  },
+  "termux/termux-app": {
+    "completed_at": "2025-08-11T15:41:33.121219",
+    "total_commits": 674,
+    "stars": 43985,
+    "output_file": "termux_termux-app_20250811_154133.json"
+  },
+  "jeecgboot/JeecgBoot": {
+    "completed_at": "2025-08-11T16:14:54.529888",
+    "total_commits": 44,
+    "stars": 43587,
+    "output_file": "jeecgboot_JeecgBoot_20250811_161454.json"
+  },
+  "apache/dubbo": {
+    "completed_at": "2025-08-18T16:20:16.010910",
+    "total_commits": 2873,
+    "stars": 41225,
+    "output_file": "apache_dubbo_20250818_162015.json"
+  },
+  "PhilJay/MPAndroidChart": {
+    "completed_at": "2025-08-18T16:53:40.828998",
+    "total_commits": 928,
+    "stars": 38080,
+    "output_file": "PhilJay_MPAndroidChart_20250818_165340.json"
+  },
+  "eugenp/tutorials": {
+    "completed_at": "2025-08-19T14:41:13.526316",
+    "total_commits": 475,
+    "stars": 37226,
+    "output_file": "eugenp_tutorials_20250819_144113.json"
+  },
+  "alibaba/arthas": {
+    "completed_at": "2025-08-19T15:25:03.930090",
+    "total_commits": 747,
+    "stars": 36621,
+    "output_file": "alibaba_arthas_20250819_152503.json"
+  },
+  "halo-dev/halo": {
+    "completed_at": "2025-08-19T16:58:35.295772",
+    "total_commits": 1035,
+    "stars": 36585,
+    "output_file": "halo-dev_halo_20250819_165835.json"
+  },
+  "geekxh/hello-algorithm": {
+    "completed_at": "2025-08-19T18:39:05.137167",
+    "total_commits": 0,
+    "stars": 35755,
+    "note": "無有效 Java commit 資料"
+  },
+  "airbnb/lottie-android": {
+    "completed_at": "2025-08-19T20:30:07.292270",
+    "total_commits": 827,
+    "stars": 35447,
+    "output_file": "airbnb_lottie-android_20250819_203007.json"
+  },
+  "bumptech/glide": {
+    "completed_at": "2025-08-20T18:09:48.759148",
+    "total_commits": 1471,
+    "stars": 34938,
+    "output_file": "bumptech_glide_20250820_180948.json"
+  },
+  "TeamNewPipe/NewPipe": {
+    "completed_at": "2025-08-20T21:41:13.573241",
+    "total_commits": 3311,
+    "stars": 34807,
+    "output_file": "TeamNewPipe_NewPipe_20250820_214113.json"
+  }
+}

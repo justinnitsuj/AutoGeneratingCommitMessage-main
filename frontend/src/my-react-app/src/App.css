@@ -1,0 +1,274 @@
+:root {
+  --vscode-background: #1e1e1e;
+  --vscode-foreground: #cccccc;
+  --vscode-button-background: #0078d4;
+  --vscode-button-hoverBackground: #005fb8;
+  --vscode-list-hoverBackground: #2a2d2e;
+  --vscode-list-activeSelectionBackground: #37373d;
+  --vscode-input-background: #252526;
+  --vscode-input-border: #3c3c3c;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.app-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Segoe UI Emoji';
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-background);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 13px;
+}
+
+.source-control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px; /* 原為 6px 8px，增加水平間距 */
+  font-size: 13px; /* 原為 12px，增大字體 */
+  font-weight: 600;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.section-icon {
+  font-size: 13px; /* 原為 12px，與字體大小一致 */
+  margin-right: 6px; /* 原為 4px，增加間距 */
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* 新增 gap，替代 margin-left */
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px; /* 原為 2px 4px，增加間距 */
+  border-radius: 3px;
+}
+
+.icon-button:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+.commit-input {
+  padding: 0 8px 8px 8px;
+}
+
+.commit-input textarea {
+  width: 100%;
+  height: 70px;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-input-border);
+  padding: 8px;
+  font-size: 13px;
+  resize: none;
+  line-height: 1.5; /* 新增行高，改善文字間距 */
+}
+
+.commit-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px; /* 原為 4px，增加間距 */
+  background-color: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border);
+  border-top: none;
+  font-size: 13px; /* 原為 12px，增大字體 */
+}
+
+.commit-button {
+  display: flex;
+  align-items: center;
+  background-color: var(--vscode-button-background);
+  color: white;
+  border: none;
+  padding: 6px 12px; /* 原為 4px 10px，增加間距 */
+  border-radius: 2px;
+  font-size: 13px; /* 原為 12px，增大字體 */
+  cursor: pointer;
+}
+
+.commit-button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.check-icon {
+  margin-right: 6px; /* 原為 4px，增加間距 */
+}
+
+.git-section {
+  margin-top: 8px; /* 原為 4px，增加間距 */
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px; /* 原為 4px 8px，增加間距 */
+  font-size: 13px; /* 原為 12px，增大字體 */
+  cursor: pointer;
+  position: relative;
+}
+
+.section-header:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+.section-header span {
+  margin-right: 6px; /* 原為 4px，增加間距 */
+}
+
+.section-counters {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* 新增 gap，替代 margin-right */
+}
+
+.counter {
+  background-color: var(--vscode-list-activeSelectionBackground);
+  border-radius: 10px;
+  padding: 2px 8px; /* 原為 0 6px，增加間距 */
+  font-size: 12px; /* 原為 11px，增大字體 */
+}
+
+.action-button {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  width: 12px; /* 原為 20px，增大按鈕 */
+  height: 12px; /* 原為 20px，增大按鈕 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 10px; /* 原為 16px，與文字協調 */
+  border-radius: 3px;
+}
+
+.action-button:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+.file-list {
+  margin-left: 16px;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px; /* 原為 3px 8px，增加間距 */
+  font-size: 13px;
+  cursor: pointer;
+  color: #c586c0;
+  line-height: 1.5; /* 新增行高，改善文字間距 */
+}
+
+.file-item:hover {
+  background-color: var(--vscode-list-hoverBackground);
+}
+
+.file-item.selected {
+  background-color: var(--vscode-list-activeSelectionBackground);
+}
+
+.file-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* 新增 gap，替代無間距設計 */
+}
+
+.empty-message {
+  padding: 6px 12px; /* 原為 4px 8px，增加間距 */
+  font-size: 13px;
+  color: #6c6c6c;
+  font-style: italic;
+}
+
+.generate-button {
+  background-color: var(--vscode-button-background);
+  color: white;
+  border: none;
+  padding: 6px 12px; /* 原為 3px 10px，增加間距 */
+  border-radius: 2px;
+  font-size: 13px; /* 原為 12px，增大字體 */
+  cursor: pointer;
+}
+
+.generate-button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.generate-button:disabled {
+  background-color: #1e476e;
+  cursor: not-allowed;
+}
+
+.commit-message-display {
+  margin: 4px 8px;
+  padding: 8px;
+  background-color: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border);
+  border-radius: 3px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5; /* 新增行高，改善文字間距 */
+}
+
+.commit-message-content {
+  margin-bottom: 8px;
+}
+
+.generate-button-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.section-content {
+  margin: 4px 8px;
+  padding: 8px;
+  font-size: 13px;
+  color: #a0a0a0;
+}
